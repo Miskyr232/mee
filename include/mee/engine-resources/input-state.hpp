@@ -6,6 +6,8 @@
 class InputState{
     std::array<bool, 512> prev;
     std::array<bool, 512> curr;
+    std::array<bool, 8> prevMouse;
+    std::array<bool, 8> currMouse;
 public:
     void fill();
     void updateCameraPos(Vector2f pos);
@@ -15,5 +17,11 @@ public:
     bool isKeyPressed(int k);
     bool isKeyReleased(int k);
 
+    bool prevKey(int k);
+
     Vector2f getMousePos();
+    bool isMouseKeyDown(int k);
+    bool isMouseKeyUp(int k);
+    bool isMouseKeyPressed(int k);
+    bool isMouseKeyReleased(int k);
 };

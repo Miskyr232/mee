@@ -1,7 +1,9 @@
 #pragma once
 
+#include <cstdint>
 #include <mee/render/texture-manager.hpp>
 #include <mee/utils/vector.hpp>
+#include "mee/ecs/serializer.hpp"
 
 struct SpriteComponent{
     TextureID texture;
@@ -11,4 +13,6 @@ struct SpriteComponent{
     bool flipX = false;
     bool flipY = false;
     float zIndex = 0;
+    int8_t layer = 0;
 };
+SERIALIZE_COMPONENT(SpriteComponent, texture, offset, scale, tileSize, flipX, flipY, zIndex, layer)

@@ -29,11 +29,17 @@ struct RingCmd{
     Color4f color;
 };
 
+enum class TextAllign{
+    TopLeft,
+    Center
+};
+
 struct TextCmd{
     std::string text;
     Vector2f position;
     float fontSize = 20.0f;
     Color4f color = Color4f::Black();
+    TextAllign allign = TextAllign::Center;
 };
 
 struct RectCmd{
@@ -56,5 +62,6 @@ struct SortKey{
     uint32_t seq;
     CmdType  type;
     uint32_t index;
+    int8_t   layer;
     bool     isUI;
 };

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <raylib.h>
 #include <vector>
 #include "render-command.hpp"
@@ -31,26 +32,24 @@ class Renderer{
     Shader tileShader;
     int ringInRadiusLoc;
     int tileSizeLoc;
-    // GL texture wrap is per-texture persistent state; track the last texture
-    // we switched to REPEAT to avoid a GL state change on every tiled draw.
     unsigned int lastWrapTextureId = 0;
     bool hasWrapTexture = false;
 
-    int renderCallsAmount = 0;
+    int callsAmount = 0;
 public:
     void init();
     void beginFrame();
-    void renderTexture(TextureCmd cmd, float zIndex = 0, bool isUI = false);
-    void renderCircle(CircleCmd cmd, float zIndex = 0, bool isUI = false);
-    void renderText(TextCmd cmd, float zIndex = 0, bool isUI = false);
-    void renderRing(RingCmd cmd, float zIndex = 0, bool isUI = false);
-    void renderRect(RectCmd, float zIndex = 0, bool isUI = false);
-    void renderLine(LineCmd, float zIndex = 0, bool isUI = false);
+    void renderTexture(TextureCmd cmd, float zIndex = 0, int8_t layer = 0, bool isUI = false);
+    void renderCircle(CircleCmd cmd, float zIndex = 0, int8_t layer = 0, bool isUI = false);
+    void renderText(TextCmd cmd, float zIndex = 0, int8_t layer = 0, bool isUI = false);
+    void renderRing(RingCmd cmd, float zIndex = 0, int8_t layer = 0, bool isUI = false);
+    void renderRect(RectCmd, float zIndex = 0, int8_t layer = 0, bool isUI = false);
+    void renderLine(LineCmd, float zIndex = 0, int8_t layer = 0, bool isUI = false);
     void flush(TextureManager& textureManager, WorldCamera& camera);
     void flushCircles(const std::vector<CircleCmd>& circles, WorldCamera& camera);
     void flushRects(const std::vector<RectCmd>& rects, WorldCamera& camera);
     void flushRings(const std::vector<RingCmd>& rings, WorldCamera& camera);
     void flushLines(const std::vector<LineCmd>& lines, WorldCamera& camera);
     void flushPending(WorldCamera& camera);
-    int getRenderCallsAmount() const;
+    int getCallsAmount() const;
 };

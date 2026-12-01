@@ -18,6 +18,7 @@ void renderSpriteSystem(ECS& ecs, EngineResources& res) {
                 s.tileSize
             },
             s.zIndex,
+            s.layer,
             false
         );
     });

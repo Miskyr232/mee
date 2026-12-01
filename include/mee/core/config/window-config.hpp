@@ -1,3 +1,5 @@
+#pragma once
+
 #include "mee/utils/color.hpp"
 #include <string>
 

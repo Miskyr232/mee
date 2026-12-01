@@ -1,3 +1,4 @@
+#include "mee/render/render-command.hpp"
 #include "mee/render/texture-manager.hpp"
 #include "mee/utils/color.hpp"
 #include <mee/core/engine.hpp>
@@ -24,13 +25,13 @@ void Engine::init(){
 
     colliderTextureID = res.textureManager.loadTexture("assets/collider.png");
 
-    pipeline.runStart(ecs, res);
     res.renderer.init();
     Profiler::instance().measureInterval = 0.1f;
 }
 
 Engine::~Engine(){
     res.engineEnd.emit();
+    res.textureManager.unload();
     CloseAudioDevice();
     CloseWindow();
 }
@@ -73,6 +74,7 @@ void Engine::update(float dt){
 }
 
 void Engine::run(){
+    pipeline.runStart(ecs, res);
     while(!WindowShouldClose()){
         if(!running)
             break;
@@ -89,6 +91,8 @@ void Engine::run(){
         Profiler::instance().measure("idle", [&]{
             endRender();
         });
+
+        res.sounder.flush(res);
 
         Profiler::instance().measure("update profiler", [&]{
             Profiler::instance().update(dt);
@@ -108,7 +112,8 @@ void Engine::renderColliders() {
                     size,
                     Color4f(0.8f, 0.0f, 0.0f, 0.5f)
                 },
-                10000
+                0,
+                1
             );
         }
     );
@@ -148,9 +153,11 @@ void Engine::renderProfiler(float dt){
                 text,
                 Vector2f(10, nextDebugRenderPosY),
                 20.0f,
-                config.debug.contrastColor
+                config.debug.contrastColor,
+                TextAllign::TopLeft
             },
             20,
+            1,
             true
         );
         res.renderer.renderRect(
@@ -160,6 +167,7 @@ void Engine::renderProfiler(float dt){
                 Color4f(1.0f, 0.0f, 0.0f, 0.8f)
             },
             20,
+            1,
             true
         );
         res.renderer.renderText(
@@ -167,9 +175,11 @@ void Engine::renderProfiler(float dt){
                 pair.first,
                 Vector2f(10, nextDebugRenderPosY) + Vector2f(5.0f + size + textSize, 0),
                 20.0f,
-                config.debug.contrastColor
+                config.debug.contrastColor,
+                TextAllign::TopLeft
             },
             20,
+            1,
             true
         );
         nextDebugRenderPosY += 20;
@@ -177,7 +187,7 @@ void Engine::renderProfiler(float dt){
 }
 
 void Engine::renderRenderCallsAmount(){
-    int callsAmount = res.renderer.getRenderCallsAmount();
+    int callsAmount = res.renderer.getCallsAmount();
     res.renderer.renderText(
         {
             std::to_string(callsAmount),
@@ -186,6 +196,7 @@ void Engine::renderRenderCallsAmount(){
             config.debug.contrastColor
         },
         20,
+        1,
         true
     );
     nextDebugRenderPosY += 20;

@@ -1,3 +1,5 @@
+#pragma once
+
 #include "mee/components/core/transform.hpp"
 #include "mee/components/physics/aabb-collider.hpp"
 #include "mee/components/physics/rigidbody.hpp"

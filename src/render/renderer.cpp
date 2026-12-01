@@ -143,7 +143,7 @@ void Renderer::flush(TextureManager& textureManager, WorldCamera& camera){
         flushPending(camera);
     };
 
-    renderCallsAmount = order.size();
+    callsAmount = order.size();
 
     for(const SortKey& k : order){
         switch(k.type){
@@ -271,52 +271,52 @@ void Renderer::flush(TextureManager& textureManager, WorldCamera& camera){
     flushAll();
 }
 
-void Renderer::renderTexture(TextureCmd cmd, float zIndex, bool isUI){
+void Renderer::renderTexture(TextureCmd cmd, float zIndex, int8_t layer, bool isUI){
     if(order.empty()) firstZIndex = zIndex;
     else if(zIndex != firstZIndex) uniformZIndex = false;
     textureCmds.push_back(cmd);
     order.push_back({zIndex, (uint32_t)nextSeq++, CmdType::Texture,
-                     (uint32_t)textureCmds.size() - 1, isUI});
+                     (uint32_t)textureCmds.size() - 1, layer, isUI});
 }
 
-void Renderer::renderText(TextCmd cmd, float zIndex, bool isUI){
+void Renderer::renderText(TextCmd cmd, float zIndex, int8_t layer, bool isUI){
     if(order.empty()) firstZIndex = zIndex;
     else if(zIndex != firstZIndex) uniformZIndex = false;
     textCmds.push_back(cmd);
     order.push_back({zIndex, (uint32_t)nextSeq++, CmdType::Text,
-                     (uint32_t)textCmds.size() - 1, isUI});
+                     (uint32_t)textCmds.size() - 1, layer, isUI});
 }
 
-void Renderer::renderCircle(CircleCmd cmd, float zIndex, bool isUI){
+void Renderer::renderCircle(CircleCmd cmd, float zIndex, int8_t layer, bool isUI){
     if(order.empty()) firstZIndex = zIndex;
     else if(zIndex != firstZIndex) uniformZIndex = false;
     circleCmds.push_back(cmd);
     order.push_back({zIndex, (uint32_t)nextSeq++, CmdType::Circle,
-                     (uint32_t)circleCmds.size() - 1, isUI});
+                     (uint32_t)circleCmds.size() - 1, layer, isUI});
 }
 
-void Renderer::renderRing(RingCmd cmd, float zIndex, bool isUI){
+void Renderer::renderRing(RingCmd cmd, float zIndex, int8_t layer, bool isUI){
     if(order.empty()) firstZIndex = zIndex;
     else if(zIndex != firstZIndex) uniformZIndex = false;
     ringCmds.push_back(cmd);
     order.push_back({zIndex, (uint32_t)nextSeq++, CmdType::Ring,
-                     (uint32_t)ringCmds.size() - 1, isUI});
+                     (uint32_t)ringCmds.size() - 1, layer, isUI});
 }
 
-void Renderer::renderRect(RectCmd cmd, float zIndex, bool isUI){
+void Renderer::renderRect(RectCmd cmd, float zIndex, int8_t layer, bool isUI){
     if(order.empty()) firstZIndex = zIndex;
     else if(zIndex != firstZIndex) uniformZIndex = false;
     rectCmds.push_back(cmd);
     order.push_back({zIndex, (uint32_t)nextSeq++, CmdType::Rect,
-                     (uint32_t)rectCmds.size() - 1, isUI});
+                     (uint32_t)rectCmds.size() - 1, layer, isUI});
 }
 
-void Renderer::renderLine(LineCmd cmd, float zIndex, bool isUI){
+void Renderer::renderLine(LineCmd cmd, float zIndex, int8_t layer, bool isUI){
     if(order.empty()) firstZIndex = zIndex;
     else if(zIndex != firstZIndex) uniformZIndex = false;
     lineCmds.push_back(cmd);
     order.push_back({zIndex, (uint32_t)nextSeq++, CmdType::Line,
-                     (uint32_t)lineCmds.size() - 1, isUI});
+                     (uint32_t)lineCmds.size() - 1, layer, isUI});
 }
 
 void Renderer::flushCircles(const std::vector<CircleCmd>& commands,
@@ -489,6 +489,6 @@ void Renderer::flushPending(WorldCamera& camera){
     }
 }
 
-int Renderer::getRenderCallsAmount() const{
-    return renderCallsAmount;
+int Renderer::getCallsAmount() const{
+    return callsAmount;
 }

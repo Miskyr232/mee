@@ -10,6 +10,7 @@
 #include <mee/sound/sound-manager.hpp>
 #include <mee/utils/random.hpp>
 #include <mee/engine-resources/background.hpp>
+#include <mee/sound/sounder.hpp>
 
 struct EngineResources{
     TextureManager textureManager;
@@ -20,6 +21,7 @@ struct EngineResources{
     ParticleManager particleManager;
     Background background;
     Renderer renderer;
+    Sounder sounder;
     Signal<Entity, Entity> collisionSignal;
     Signal<> engineEnd;
 };

@@ -28,6 +28,9 @@ public:
         return textures.get(id);
     }
     ~TextureManager(){
+        unload();
+    }
+    void unload(){
         textures.clear([](Texture& s) { UnloadTexture(s);});
     }
     TextureMetadata getTextureMetadata(TextureID id){

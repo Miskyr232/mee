@@ -97,8 +97,8 @@ int main(){
                         Vector2f(pos.x * cellSize, pos.y * cellSize),
                         Vector2f(cellSize, cellSize),
                         Color4f::Black()
-                   },
-                    0, false
+                    },
+                    0, 0, false
                 );
             }
 
@@ -108,7 +108,7 @@ int main(){
                     Vector2f(cellSize, cellSize),
                     Color4f::Red()
                 },
-                0, false
+                0, 0, false
             );
         }
     );

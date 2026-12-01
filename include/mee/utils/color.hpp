@@ -16,4 +16,6 @@ struct Color4f{
     static constexpr Color4f Green()       { return {0.0f, 1.0f, 0.0f, 1.0f}; }
     static constexpr Color4f Blue()        { return {0.0f, 0.0f, 1.0f, 1.0f}; }
     static constexpr Color4f Yellow()      { return {1.0f, 1.0f, 0.0f, 1.0f}; }
+    static constexpr Color4f DarkGreen()   { return {0.0f, 0.3f, 0.0f, 1.0f}; }
+    static constexpr Color4f Gray()        { return {0.5f, 0.5f, 0.5f, 1.0f}; }
 };

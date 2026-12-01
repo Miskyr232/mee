@@ -1,3 +1,5 @@
+#pragma once
+
 #include <cstddef>
 #include <vector>
 template <typename T, typename Handle>

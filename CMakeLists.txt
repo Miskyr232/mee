@@ -27,6 +27,8 @@ target_sources(mee PRIVATE
     src/render/particle-manager.cpp
     src/render/renderer.cpp
 
+    src/sound/sounder.cpp
+
     src/engine-resources/input-state.cpp
     src/engine-resources/camera.cpp
     src/engine-resources/background.cpp
@@ -37,6 +39,7 @@ target_sources(mee PRIVATE
     src/utils/timer.cpp
     src/utils/text.cpp
     src/utils/profiler.cpp
+    src/utils/render/animation.cpp
 
     src/systems/core/lifetime.cpp
     src/systems/render/render-sprite.cpp

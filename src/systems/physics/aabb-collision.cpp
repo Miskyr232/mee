@@ -1,3 +1,4 @@
+#include "mee/utils/profiler.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <mee/systems/physics/aabb-collision.hpp>
@@ -93,42 +94,47 @@ void resolveAABB(
     rb.velocity -= impulse * invMassB;
 }
 void aabbCollideSystem(ECS &ecs, EngineResources &res, float dt){
-    static std::vector<Body> bodies;
-    bodies.clear();
-    ecs.view<TransformComponent, AABBColliderComponent, RigidbodyComponent>(
-        [&](Entity e, TransformComponent& transform, AABBColliderComponent& aabb, RigidbodyComponent& rb){
-            bodies.push_back({
-                e,
-                &transform,
-                &aabb,
-                &rb,
-                getAABB(transform, aabb)
+    Profiler::instance().measure(
+        "aabb",
+        [&](){
+            static std::vector<Body> bodies;
+            bodies.clear();
+            ecs.view<TransformComponent, AABBColliderComponent, RigidbodyComponent>(
+                [&](Entity e, TransformComponent& transform, AABBColliderComponent& aabb, RigidbodyComponent& rb){
+                    bodies.push_back({
+                        e,
+                        &transform,
+                        &aabb,
+                        &rb,
+                        getAABB(transform, aabb)
+                    }
+                );
+            });
+            std::sort(bodies.begin(), bodies.end(),
+                [](const Body& a, const Body& b){ return a.box.min.x < b.box.min.x; });
+            for(std::size_t i = 0; i < bodies.size(); i++){
+                const float maxX = bodies[i].box.max.x;
+                for(std::size_t j = i + 1; j < bodies.size() && bodies[j].box.min.x < maxX; ++j){
+                    Body& a = bodies[i];
+                    Body& b = bodies[j];
+
+                    if(b.box.min.y >= a.box.max.y ||
+                        b.box.max.y <= a.box.min.y)
+                            continue;
+
+                    if(a.rigidbody->invMass == 0 && b.rigidbody->invMass == 0)
+                        continue;
+
+                    res.collisionSignal.emit(a.entity, b.entity);
+
+                    AABB aBox = getAABB(*bodies[i].transform, *bodies[i].collider);
+                    AABB bBox = getAABB(*bodies[j].transform, *bodies[j].collider);
+
+                    if(!intersects(aBox, bBox))
+                        continue;
+                    resolveAABB(*a.transform, *a.rigidbody, *a.collider, *b.transform, *b.rigidbody, *b.collider, a.box, b.box);
+                }
             }
-        );
-    });
-    std::sort(bodies.begin(), bodies.end(),
-        [](const Body& a, const Body& b){ return a.box.min.x < b.box.min.x; });
-    for(std::size_t i = 0; i < bodies.size(); i++){
-        const float maxX = bodies[i].box.max.x;
-        for(std::size_t j = i + 1; j < bodies.size() && bodies[j].box.min.x < maxX; ++j){
-            Body& a = bodies[i];
-            Body& b = bodies[j];
-
-            if(b.box.min.y >= a.box.max.y ||
-                b.box.max.y <= a.box.min.y)
-                    continue;
-
-            if(a.rigidbody->invMass == 0 && b.rigidbody->invMass == 0)
-                continue;
-
-            res.collisionSignal.emit(a.entity, b.entity);
-
-            AABB aBox = getAABB(*bodies[i].transform, *bodies[i].collider);
-            AABB bBox = getAABB(*bodies[j].transform, *bodies[j].collider);
-
-            if(!intersects(aBox, bBox))
-                continue;
-            resolveAABB(*a.transform, *a.rigidbody, *a.collider, *b.transform, *b.rigidbody, *b.collider, a.box, b.box);
         }
-    }
+    );
 }
